@@ -9,12 +9,20 @@ public class SimpleDataHolder<T> implements DataHolder<T> {
     private String originTag;
     private Object originObj;
     private final List<OnDataChangeListener<T>> listeners = new ArrayList<>();
-
+	private static DataHolder<?> defaultInstance;
+	
     public SimpleDataHolder() {
     }
 
     public SimpleDataHolder(T initialData) {
         this.data = initialData;
+    }
+	
+	public static synchronized <T> DataHolder<T> getInstance() {
+        if (defaultInstance == null) {
+            defaultInstance = new SimpleDataHolder<>();
+        }
+        return (DataHolder<T>) defaultInstance;
     }
 
     @Override
